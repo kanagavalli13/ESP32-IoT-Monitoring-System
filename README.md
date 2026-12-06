@@ -7,6 +7,41 @@ Real-time ESP32-based temperature and humidity monitoring system using MQTT, DHT
 This project is an IoT-based environmental monitoring system using ESP32 and a DHT22 sensor. It collects temperature and humidity readings and transmits the data to a web-based dashboard using MQTT communication.
 
 The dashboard displays live sensor readings, visualizes data through charts, provides temperature alerts, and allows remote LED control.
+## MQTT Communication
+
+### MQTT Broker
+
+An MQTT broker is a central server responsible for receiving messages from publishers and forwarding them to subscribers based on their subscribed topics.
+
+In this project, HiveMQ Public Broker is used for communication between the ESP32 and the web dashboard.
+
+### MQTT Topics
+
+Topics identify the destination or category of MQTT messages.
+
+The following topics are used:
+
+- `esp32/wokwi/device01/data` – ESP32 publishes temperature and humidity readings.
+- `esp32/wokwi/device01/cmd` – Dashboard publishes LED ON/OFF commands.
+
+### MQTT Quality of Service (QoS)
+
+QoS defines the delivery guarantee for MQTT messages.
+
+- **QoS 0 – At most once:** Messages are delivered without acknowledgement.
+- **QoS 1 – At least once:** Messages are acknowledged, but duplicates may occur.
+- **QoS 2 – Exactly once:** Ensures exactly-once delivery through a multi-step acknowledgement process.
+
+This project uses QoS 0 for sensor data publishing through the PubSubClient library.
+
+### MQTT Communication Workflow
+
+1. ESP32 connects to the Wi-Fi network.
+2. ESP32 establishes a connection with the HiveMQ broker.
+3. ESP32 publishes temperature and humidity data to the sensor-data topic.
+4. The web dashboard subscribes to the sensor-data topic and displays live readings.
+5. The dashboard publishes LED control commands to the command topic.
+6. ESP32 subscribes to the command topic and controls the LED based on received messages.
 
 ## Features
 
