@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ESP32 IoT Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- MQTT.js library -->
+    <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
+
+    <!-- Chart.js library -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <header>
+        <h1>ESP32 IoT Monitoring Dashboard</h1>
+        <p>Live Temperature and Humidity Monitoring</p>
+        <span id="connection-status">Connecting...</span>
+    </header>
+
+    <main>
+        <section class="sensor-container">
+
+            <div class="sensor-card">
+                <h2>Temperature</h2>
+                <p id="temperature">-- °C</p>
+            </div>
+
+            <div class="sensor-card">
+                <h2>Humidity</h2>
+                <p id="humidity">-- %</p>
+            </div>
+
+        </section>
+
+        <section class="alert-section">
+            <h2>Temperature Alert</h2>
+            <p id="alert-message">Waiting for sensor data...</p>
+        </section>
+
+        <section class="chart-section">
+            <h2>Live Sensor Readings</h2>
+            <canvas id="sensorChart"></canvas>
+        </section>
+
+        <section class="control-section">
+            <h2>LED Control</h2>
+            <button id="led-on">Turn LED ON</button>
+            <button id="led-off">Turn LED OFF</button>
+        </section>
+
+        <p id="last-updated">Last updated: --</p>
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
