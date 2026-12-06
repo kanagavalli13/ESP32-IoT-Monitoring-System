@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "author": "Kanagavalli R",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": -67.2, "left": -4.76, "attrs": {} },
+    { "type": "wokwi-dht22", "id": "dht1", "top": -162.9, "left": 167.4, "attrs": {} },
+    { "type": "wokwi-led", "id": "led1", "top": -42, "left": 234.2, "attrs": { "color": "red" } },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 70.6,
+      "left": 258.35,
+      "rotate": 270,
+      "attrs": { "value": "220" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "dht1:VCC", "esp:3V3", "red", [ "v38.4", "h-48", "v-134.4", "h-182.4", "v9.6" ] ],
+    [ "dht1:GND", "esp:GND.1", "black", [ "v67.2", "h-96", "v-124.8", "h-211.2", "v76.8" ] ],
+    [ "dht1:SDA", "esp:15", "green", [ "v0" ] ],
+    [ "r1:2", "led1:A", "green", [ "h-0.3", "v-19.4" ] ],
+    [ "led1:C", "esp:GND.2", "green", [ "v38.4", "h-124.4", "v-76.8" ] ],
+    [ "r1:1", "esp:23", "green", [ "h-144.3", "v-20.6" ] ]
+  ],
+  "dependencies": {}
+}
